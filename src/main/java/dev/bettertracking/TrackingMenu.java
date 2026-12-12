@@ -26,6 +26,8 @@ final class TrackingMenu extends ModularScreen {
             .background(MenuEffects.VIGNETTE));
         panel.child(new Widget<>().left(0).top(0).widthRel(390f / 1747f).fullHeight()
             .background(new Rectangle().color(0xE6282626).canApplyTheme(false)));
+        panel.child(new Widget<>().left(0).top(0).widthRel(390f / 1747f).heightRel(46f / 1097f)
+            .background(MenuHeader.DRAWABLE));
         return panel;
     }
 
