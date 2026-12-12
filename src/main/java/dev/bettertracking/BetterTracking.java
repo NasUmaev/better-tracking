@@ -34,9 +34,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 @Mod(
     modid = "bettertracking",
     name = "Better Tracking Prototype",
-    version = "0.6.5",
+    version = "0.7.0-ui1",
     acceptableRemoteVersions = "*",
-    dependencies = "required-after:betterquesting")
+    dependencies = "required-after:betterquesting;required-after:modularui2")
 public class BetterTracking {
 
     private final SmoothFont font = new SmoothFont();
@@ -52,7 +52,8 @@ public class BetterTracking {
             .resolve("config/bettertracking"),
         font,
         pins);
-    private final KeyBinding modeKey = new KeyBinding("Cycle tracking mode", Keyboard.KEY_K, "Better Tracking");
+    private final KeyBinding menuKey = new KeyBinding("Open tracking menu", Keyboard.KEY_K, "Better Tracking");
+    private final KeyBinding modeKey = new KeyBinding("Cycle tracking mode (V2)", Keyboard.KEY_J, "Better Tracking");
     private final KeyBinding upKey = new KeyBinding("Scroll quests up", Keyboard.KEY_UP, "Better Tracking");
     private final KeyBinding downKey = new KeyBinding("Scroll quests down", Keyboard.KEY_DOWN, "Better Tracking");
     private int heldTicks;
@@ -60,6 +61,7 @@ public class BetterTracking {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
+        ClientRegistry.registerKeyBinding(menuKey);
         ClientRegistry.registerKeyBinding(modeKey);
         ClientRegistry.registerKeyBinding(upKey);
         ClientRegistry.registerKeyBinding(downKey);
@@ -232,6 +234,10 @@ public class BetterTracking {
             return;
         }
         if (mc.currentScreen == null) {
+            if (menuKey.isPressed()) {
+                TrackingMenu.open(menuKey);
+                return;
+            }
             while (modeKey.isPressed()) view.nextMode();
             int direction = (downKey.getIsKeyPressed() ? 1 : 0) - (upKey.getIsKeyPressed() ? 1 : 0);
             heldTicks = direction == 0 ? 0 : heldTicks + 1;

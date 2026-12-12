@@ -36,4 +36,6 @@
 dependencies {
     def betterQuestingJar = System.getenv("BETTERQUESTING_JAR") ?: System.getProperty("user.home") + "/Library/Application Support/PrismLauncher/instances/GT New Horizons/minecraft/mods/BetterQuesting-3.8.94-GTNH.jar"
     devOnlyNonPublishable(rfg.deobf(project.files(betterQuestingJar)))
+    def modularUiJar = System.getenv("MODULARUI2_JAR") ?: System.getProperty("user.home") + "/Library/Application Support/PrismLauncher/instances/GT_New_Horizons_2.9.2_Java_17-26/.minecraft/mods/modularui2-2.3.97-1.7.10.jar"
+    devOnlyNonPublishable(rfg.deobf(project.files(modularUiJar)))
 }
