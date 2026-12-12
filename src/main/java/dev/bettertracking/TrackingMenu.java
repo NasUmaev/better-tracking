@@ -42,6 +42,12 @@ final class TrackingMenu extends ModularScreen {
     }
 
     @Override
+    public void drawScreen() {
+        MenuEffects.drawBackground();
+        super.drawScreen();
+    }
+
+    @Override
     public void onClose() {
         try {
             MenuEffects.close();

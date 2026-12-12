@@ -13,12 +13,15 @@ import net.minecraft.client.shader.ShaderGroup;
 import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL20;
 
 import com.cleanroommc.modularui.api.drawable.IDrawable;
 
 /** Optional world post-processing. Never takes over another active vanilla shader group. */
 final class MenuEffects {
     private static ShaderGroup ownedShader;
+    private static int framebufferWidth;
+    private static int framebufferHeight;
     private static final ResourceLocation BLUR = new ResourceLocation("bettertracking", "shaders/post/menu_blur.json");
     private static final Path SETTINGS = Minecraft.getMinecraft().mcDataDir.toPath()
         .resolve("config/bettertracking/menu.properties");
@@ -82,8 +85,9 @@ final class MenuEffects {
         try {
             group = new ShaderGroup(mc.getTextureManager(), mc.getResourceManager(), mc.getFramebuffer(), BLUR);
             group.createBindFramebuffers(mc.displayWidth, mc.displayHeight);
-            mc.entityRenderer.theShaderGroup = group;
             ownedShader = group;
+            framebufferWidth = mc.displayWidth;
+            framebufferHeight = mc.displayHeight;
         } catch (Exception e) {
             if (group != null) group.deleteShaderGroup();
             System.err.println("Better Tracking: blur unavailable; using vignette only: " + e.getMessage());
@@ -92,10 +96,46 @@ final class MenuEffects {
         }
     }
 
-    static void close() {
+    /** Called after the game HUD is drawn and before our menu is drawn. */
+    static void drawBackground() {
         Minecraft mc = Minecraft.getMinecraft();
-        if (ownedShader != null && mc.entityRenderer.theShaderGroup == ownedShader) {
-            mc.entityRenderer.theShaderGroup = null;
+        if (ownedShader == null || mc.entityRenderer.theShaderGroup != null) return;
+        int previousMode = GL11.glGetInteger(GL11.GL_MATRIX_MODE);
+        int previousProgram = GL11.glGetInteger(GL20.GL_CURRENT_PROGRAM);
+        GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
+        GL11.glMatrixMode(GL11.GL_PROJECTION);
+        GL11.glPushMatrix();
+        GL11.glMatrixMode(GL11.GL_MODELVIEW);
+        GL11.glPushMatrix();
+        GL11.glMatrixMode(GL11.GL_TEXTURE);
+        GL11.glPushMatrix();
+        GL11.glLoadIdentity();
+        try {
+            if (framebufferWidth != mc.displayWidth || framebufferHeight != mc.displayHeight) {
+                ownedShader.createBindFramebuffers(mc.displayWidth, mc.displayHeight);
+                framebufferWidth = mc.displayWidth;
+                framebufferHeight = mc.displayHeight;
+            }
+            ownedShader.loadShaderGroup(0f);
+        } catch (Exception e) {
+            System.err.println("Better Tracking: blur failed; using vignette only: " + e.getMessage());
+            close();
+        } finally {
+            mc.getFramebuffer().bindFramebuffer(true);
+            OpenGlHelper.func_153161_d(previousProgram);
+            GL11.glMatrixMode(GL11.GL_TEXTURE);
+            GL11.glPopMatrix();
+            GL11.glMatrixMode(GL11.GL_MODELVIEW);
+            GL11.glPopMatrix();
+            GL11.glMatrixMode(GL11.GL_PROJECTION);
+            GL11.glPopMatrix();
+            GL11.glMatrixMode(previousMode);
+            GL11.glPopAttrib();
+        }
+    }
+
+    static void close() {
+        if (ownedShader != null) {
             ownedShader.deleteShaderGroup();
         }
         ownedShader = null;
