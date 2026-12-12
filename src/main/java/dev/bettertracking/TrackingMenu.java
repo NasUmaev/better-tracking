@@ -7,6 +7,7 @@ import com.cleanroommc.modularui.factory.ClientGUI;
 import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.ModularScreen;
 import com.cleanroommc.modularui.widget.Widget;
+import com.cleanroommc.modularui.widgets.ButtonWidget;
 
 /** First-stage menu shell; quest data and HUD remain independent of this screen. */
 final class TrackingMenu extends ModularScreen {
@@ -28,7 +29,17 @@ final class TrackingMenu extends ModularScreen {
             .background(new Rectangle().color(0xE6282626).canApplyTheme(false)));
         panel.child(new Widget<>().left(0).top(0).widthRel(390f / 1747f).heightRel(46f / 1097f)
             .background(MenuHeader.DRAWABLE));
+        panel.child(iconButton(true).leftRel(291f / 1747f).topRel(12f / 1097f)
+            .widthRel(28f / 1747f).heightRel(24f / 1097f));
+        panel.child(iconButton(false).leftRel(339f / 1747f).topRel(12f / 1097f)
+            .widthRel(28f / 1747f).heightRel(24f / 1097f));
         return panel;
+    }
+
+    private static ButtonWidget<?> iconButton(boolean settings) {
+        return new ButtonWidget<>().background(MenuIcons.drawable(settings, false))
+            .hoverBackground(MenuIcons.drawable(settings, true)).disableThemeBackground(true)
+            .disableHoverThemeBackground(true).playClickSound(false);
     }
 
     static void open(KeyBinding menuKey) {
