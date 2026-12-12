@@ -22,6 +22,8 @@ final class TrackingMenu extends ModularScreen {
 
     private static ModularPanel createPanel() {
         ModularPanel panel = new ModularPanel("bettertracking_menu").fullScreenInvisible();
+        panel.child(new Widget<>().leftRel(390f / 1747f).top(0).widthRel(1357f / 1747f).fullHeight()
+            .background(MenuEffects.VIGNETTE));
         panel.child(new Widget<>().left(0).top(0).widthRel(390f / 1747f).fullHeight()
             .background(new Rectangle().color(0xE6282626).canApplyTheme(false)));
         return panel;
@@ -29,6 +31,21 @@ final class TrackingMenu extends ModularScreen {
 
     static void open(KeyBinding menuKey) {
         ClientGUI.open(new TrackingMenu(menuKey));
+    }
+
+    @Override
+    public void onOpen() {
+        super.onOpen();
+        MenuEffects.open();
+    }
+
+    @Override
+    public void onClose() {
+        try {
+            MenuEffects.close();
+        } finally {
+            super.onClose();
+        }
     }
 
     @Override
