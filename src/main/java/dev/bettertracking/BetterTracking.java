@@ -34,9 +34,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 @Mod(
     modid = "bettertracking",
     name = "Better Tracking Prototype",
-    version = "0.6.5",
+    version = "0.7.0-ui12",
     acceptableRemoteVersions = "*",
-    dependencies = "required-after:betterquesting")
+    dependencies = "required-after:betterquesting;required-after:modularui2")
 public class BetterTracking {
 
     private final SmoothFont font = new SmoothFont();
@@ -52,7 +52,8 @@ public class BetterTracking {
             .resolve("config/bettertracking"),
         font,
         pins);
-    private final KeyBinding modeKey = new KeyBinding("Cycle tracking mode", Keyboard.KEY_K, "Better Tracking");
+    private final KeyBinding menuKey = new KeyBinding("Open tracking menu", Keyboard.KEY_K, "Better Tracking");
+    private final KeyBinding modeKey = new KeyBinding("Cycle tracking mode (V2)", Keyboard.KEY_J, "Better Tracking");
     private final KeyBinding upKey = new KeyBinding("Scroll quests up", Keyboard.KEY_UP, "Better Tracking");
     private final KeyBinding downKey = new KeyBinding("Scroll quests down", Keyboard.KEY_DOWN, "Better Tracking");
     private int heldTicks;
@@ -60,9 +61,31 @@ public class BetterTracking {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
+        ClientRegistry.registerKeyBinding(menuKey);
         ClientRegistry.registerKeyBinding(modeKey);
         ClientRegistry.registerKeyBinding(upKey);
         ClientRegistry.registerKeyBinding(downKey);
+        ClientCommandHandler.instance.registerCommand(new CommandBase() {
+            @Override public String getCommandName() { return "btblur"; }
+            @Override public String getCommandUsage(ICommandSender sender) { return "/btblur <on|off|status>"; }
+            @Override public int getRequiredPermissionLevel() { return 0; }
+            @Override public boolean canCommandSenderUseCommand(ICommandSender sender) { return true; }
+            @Override public void processCommand(ICommandSender sender, String[] args) {
+                if (args.length == 1 && ("on".equalsIgnoreCase(args[0]) || "off".equalsIgnoreCase(args[0]))) {
+                    try {
+                        MenuEffects.setBlurEnabled("on".equalsIgnoreCase(args[0]));
+                    } catch (IOException e) {
+                        sender.addChatMessage(new ChatComponentText("Better Tracking: could not save blur setting."));
+                        return;
+                    }
+                } else if (args.length > 1 || (args.length == 1 && !"status".equalsIgnoreCase(args[0]))) {
+                    sender.addChatMessage(new ChatComponentText(getCommandUsage(sender)));
+                    return;
+                }
+                sender.addChatMessage(new ChatComponentText("Better Tracking blur: "
+                    + (MenuEffects.isBlurEnabled() ? "on" : "off") + ". Reopen the menu to apply."));
+            }
+        });
         try {
             hud.load();
         } catch (IOException e) {
@@ -232,6 +255,10 @@ public class BetterTracking {
             return;
         }
         if (mc.currentScreen == null) {
+            if (menuKey.isPressed()) {
+                TrackingMenu.open(menuKey);
+                return;
+            }
             while (modeKey.isPressed()) view.nextMode();
             int direction = (downKey.getIsKeyPressed() ? 1 : 0) - (upKey.getIsKeyPressed() ? 1 : 0);
             heldTicks = direction == 0 ? 0 : heldTicks + 1;

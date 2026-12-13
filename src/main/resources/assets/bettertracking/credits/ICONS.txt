@@ -1,0 +1,6 @@
+Settings and support icons: Streamline Pixel, by Streamline.
+Sources: https://www.figma.com/community/file/1196864707579677521
+         https://github.com/webalys-hq/streamline-vectors
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+The icons were sized and converted from SVG to PNG for the Minecraft interface.
