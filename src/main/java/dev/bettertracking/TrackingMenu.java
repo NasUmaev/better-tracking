@@ -29,9 +29,9 @@ final class TrackingMenu extends ModularScreen {
             .background(MenuGlass.DRAWABLE));
         ParentWidget<?> header = new ParentWidget<>().left(0).top(0)
             .widthRel(390f / 1747f).heightRel(46f / 1097f).background(MenuHeader.DRAWABLE);
-        header.child(iconButton(true).leftRel(291f / 390f).topRelAnchor(0.5f, 0.5f)
+        header.child(iconButton(true).leftRelAnchor(291f / 390f, 0f).topRelAnchor(0.5f, 0.5f)
             .widthRel(28f / 390f).heightRel(24f / 46f));
-        header.child(iconButton(false).leftRel(339f / 390f).topRelAnchor(0.5f, 0.5f)
+        header.child(iconButton(false).leftRelAnchor(339f / 390f, 0f).topRelAnchor(0.5f, 0.5f)
             .widthRel(28f / 390f).heightRel(24f / 46f));
         panel.child(header);
         return panel;

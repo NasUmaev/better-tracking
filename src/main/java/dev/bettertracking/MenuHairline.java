@@ -5,15 +5,14 @@ import net.minecraft.client.gui.ScaledResolution;
 
 import org.lwjgl.opengl.GL11;
 
-/** Draws the translucent 0.3-unit Figma border with sub-pixel coverage. */
+/** Draws a visible one-physical-pixel approximation of the Figma hairline. */
 final class MenuHairline {
     static void draw(int x, int y, int width, int height, boolean horizontal) {
         if (width <= 0 || height <= 0) return;
         Minecraft mc = Minecraft.getMinecraft();
         int scale = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight).getScaleFactor();
-        float desiredPhysical = 0.3f * width * scale / 390f;
-        float thickness = Math.max(1f, desiredPhysical) / scale;
-        float alpha = (59f / 255f) * Math.min(1f, desiredPhysical);
+        float thickness = 1f / scale;
+        float alpha = 59f / 255f;
         float left = horizontal ? x : x + width - thickness;
         float top = horizontal ? y + height - thickness : y;
         float right = x + width;
