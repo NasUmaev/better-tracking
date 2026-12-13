@@ -34,7 +34,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 @Mod(
     modid = "bettertracking",
     name = "Better Tracking Prototype",
-    version = "0.7.0-ui8",
+    version = "0.7.0-ui9",
     acceptableRemoteVersions = "*",
     dependencies = "required-after:betterquesting;required-after:modularui2")
 public class BetterTracking {

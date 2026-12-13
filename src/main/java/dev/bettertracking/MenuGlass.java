@@ -30,7 +30,7 @@ final class MenuGlass {
         } finally {
             GL11.glPopAttrib();
         }
-        Gui.drawRect(x + width - 1, y, x + width, y + height, 0x28FFFFFF);
+        MenuHairline.draw(x, y, width, height, false);
     };
 
     private MenuGlass() {}

@@ -29,7 +29,7 @@ final class MenuHeader {
     static final IDrawable DRAWABLE = (context, x, y, width, height, theme) -> {
         if (width <= 0 || height <= 0) return;
         Gui.drawRect(x, y, x + width, y + height, 0x08CACFD5);
-        Gui.drawRect(x, y + height - 1, x + width, y + height, 0x3BFFFFFF);
+        MenuHairline.draw(x, y, width, height, true);
         if (texture == null && !unavailable) createTexture();
         if (texture == null) return;
 
