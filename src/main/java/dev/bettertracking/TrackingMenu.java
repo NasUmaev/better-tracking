@@ -6,6 +6,7 @@ import com.cleanroommc.modularui.drawable.Rectangle;
 import com.cleanroommc.modularui.factory.ClientGUI;
 import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.ModularScreen;
+import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.Widget;
 import com.cleanroommc.modularui.widgets.ButtonWidget;
 
@@ -27,12 +28,13 @@ final class TrackingMenu extends ModularScreen {
             .background(MenuEffects.VIGNETTE));
         panel.child(new Widget<>().left(0).top(0).widthRel(390f / 1747f).fullHeight()
             .background(new Rectangle().color(0xE6282626).canApplyTheme(false)));
-        panel.child(new Widget<>().left(0).top(0).widthRel(390f / 1747f).heightRel(46f / 1097f)
-            .background(MenuHeader.DRAWABLE));
-        panel.child(iconButton(true).leftRel(291f / 1747f).topRel(12f / 1097f)
-            .widthRel(28f / 1747f).heightRel(24f / 1097f));
-        panel.child(iconButton(false).leftRel(339f / 1747f).topRel(12f / 1097f)
-            .widthRel(28f / 1747f).heightRel(24f / 1097f));
+        ParentWidget<?> header = new ParentWidget<>().left(0).top(0)
+            .widthRel(390f / 1747f).heightRel(46f / 1097f).background(MenuHeader.DRAWABLE);
+        header.child(iconButton(true).leftRel(291f / 390f).topRelAnchor(0.5f, 0.5f)
+            .widthRel(28f / 390f).heightRel(24f / 46f));
+        header.child(iconButton(false).leftRel(339f / 390f).topRelAnchor(0.5f, 0.5f)
+            .widthRel(28f / 390f).heightRel(24f / 46f));
+        panel.child(header);
         return panel;
     }
 
