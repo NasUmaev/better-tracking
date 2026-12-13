@@ -30,7 +30,6 @@ final class MenuGlass {
         } finally {
             GL11.glPopAttrib();
         }
-        MenuHairline.draw(x, y, width, height, false);
     };
 
     private MenuGlass() {}

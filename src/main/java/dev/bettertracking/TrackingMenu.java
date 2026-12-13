@@ -30,6 +30,7 @@ final class TrackingMenu extends ModularScreen {
     }
 
     private static ModularPanel createPanel(UiTransition transition) {
+        MenuTabs tabs = new MenuTabs();
         ModularPanel panel = new ModularPanel("bettertracking_menu").fullScreenInvisible();
         panel.child(new Widget<>().leftRel(390f / 1747f).top(0).widthRel(1357f / 1747f).fullHeight()
             .background((context, x, y, w, h, theme) -> MenuEffects.drawVignette(x, y, w, h,
@@ -46,6 +47,24 @@ final class TrackingMenu extends ModularScreen {
         header.child(iconButton(false).leftRelAnchor(353f / 390f, 0f).topRelAnchor(0.5f, 0.5f)
             .widthRel(28f / 390f).heightRel(24f / 46f));
         sidebar.child(header);
+        Widget<?> previous = header;
+        for (int i = 0; i < 3; i++) {
+            final int index = i;
+            ButtonWidget<?> tab = new ButtonWidget<>()
+                .relative(previous).left(0).topRel(1f)
+                .fullWidth().heightRel(i == 0 ? 50f / 46f : 1f)
+                .background(tabs.drawable(index, false)).hoverBackground(tabs.drawable(index, true))
+                .disableThemeBackground(true).disableHoverThemeBackground(true).playClickSound(false)
+                .onMousePressed(button -> {
+                    if (button != 0) return false;
+                    tabs.select(index);
+                    return true;
+                });
+            sidebar.child(tab);
+            previous = tab;
+        }
+        sidebar.child(new Widget<>().left(0).top(0).fullWidth().fullHeight().decoration()
+            .background((context, x, y, w, h, theme) -> MenuHairline.draw(x, y, w, h, false)));
         panel.child(sidebar);
         return panel;
     }
